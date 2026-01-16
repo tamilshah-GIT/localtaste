@@ -47,17 +47,14 @@ def run():
     count = 0
     
     for restaurant in restaurants:
-        if not restaurant.image:
-            print(f"Updating image for: {restaurant.name}")
-            
-            # We copy the file for each instance to avoid file locking issues or shared ref issues if deleted
-            # But mostly Django handles this. simplest is opening the file.
-            
-            with open(source_image_name, 'rb') as f:
-                restaurant.image.save(f"{restaurant.name.replace(' ', '_').lower()}.png", File(f), save=True)
-                count += 1
-        else:
-            print(f"Skipping {restaurant.name}, already has image.")
+        print(f"Updating image for: {restaurant.name}")
+        
+        # We copy the file for each instance to avoid file locking issues or shared ref issues if deleted
+        # But mostly Django handles this. simplest is opening the file.
+        
+        with open(source_image_name, 'rb') as f:
+            restaurant.image.save(f"{restaurant.name.replace(' ', '_').lower()}.png", File(f), save=True)
+            count += 1
 
     print(f"Updated {count} restaurants.")
 

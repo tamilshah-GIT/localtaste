@@ -42,6 +42,7 @@ class RegisterView(APIView):
 class OwnerRegisterView(APIView):
     authentication_classes = []
     permission_classes = []
+    parser_classes = [MultiPartParser, FormParser]
 
     @method_decorator(csrf_exempt)
     def dispatch(self, *args, **kwargs):
@@ -90,10 +91,12 @@ class OwnerRegisterView(APIView):
 
         from restaurants.models import Restaurant
         try:
+            image = request.FILES.get('image')
             restaurant = Restaurant.objects.create(
                 name=restaurant_name,
                 location=address,
                 cuisines=cuisines,
+                image=image,
                 capacity=int(capacity),
                 opening_time=opening_time,
                 closing_time=closing_time,

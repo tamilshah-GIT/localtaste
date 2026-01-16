@@ -3,10 +3,12 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from .models import MenuItem
 from .serializers import MenuItemSerializer
+from api.views import CsrfExemptSessionAuthentication
 
 class MenuItemViewSet(viewsets.ModelViewSet):
     queryset = MenuItem.objects.all()
     serializer_class = MenuItemSerializer
+    authentication_classes = [CsrfExemptSessionAuthentication]
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -37,6 +39,11 @@ class MenuItemViewSet(viewsets.ModelViewSet):
 
         if not show_all:
             queryset = queryset.filter(is_approved=True)
+
+        search_query = self.request.query_params.get('search')
+        if search_query:
+            from django.db.models import Q
+            queryset = queryset.filter(Q(name__icontains=search_query) | Q(description__icontains=search_query))
 
         if restaurant_id:
             queryset = queryset.filter(restaurant_id=restaurant_id)

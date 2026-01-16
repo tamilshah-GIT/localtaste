@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html lang="en-us" dir="ltr">
+<head>
+<title>Select restaurant to change | Django site admin</title>
+<link rel="stylesheet" href="/static/admin/css/base.css">
+
+  <link rel="stylesheet" href="/static/admin/css/dark_mode.css">
+  <script src="/static/admin/js/theme.js"></script>
+
+
+  <link rel="stylesheet" href="/static/admin/css/nav_sidebar.css">
+  <script src="/static/admin/js/nav_sidebar.js" defer></script>
+
+
+  
+  <link rel="stylesheet" href="/static/admin/css/changelists.css">
+  
+  
+    <script src="/admin/jsi18n/"></script>
+  
+  
+  
+
+
+
+
+<script src="/static/admin/js/vendor/jquery/jquery.js"></script>
+<script src="/static/admin/js/jquery.init.js"></script>
+<script src="/static/admin/js/core.js"></script>
+<script src="/static/admin/js/admin/RelatedObjectLookups.js"></script>
+<script src="/static/admin/js/actions.js"></script>
+<script src="/static/admin/js/urlify.js"></script>
+<script src="/static/admin/js/prepopulate.js"></script>
+<script src="/static/admin/js/vendor/xregexp/xregexp.js"></script>
+<script src="/static/admin/js/filters.js" defer></script>
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/admin/css/responsive.css">
+    
+
+<meta name="robots" content="NONE,NOARCHIVE">
+</head>
+
+<body class=" app-restaurants model-restaurant change-list"
+  data-admin-utc-offset="0">
+<a href="#content-start" class="skip-to-content-link">Skip to main content</a>
+<!-- Container -->
+<div id="container">
+
+    
+    <!-- Header -->
+    
+      <header id="header">
+        <div id="branding">
+        
+<div id="site-name"><a href="/admin/">Django administration</a></div>
+
+
+        </div>
+        
+        
+        <div id="user-tools">
+            
+                Welcome,
+                <strong>admin</strong>.
+            
+            
+                
+                    <a href="/">View site</a> /
+                
+                
+                    
+                    
+                
+                
+                <a href="/admin/password_change/">Change password</a> /
+                
+                <form id="logout-form" method="post" action="/admin/logout/">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="NICHDrV1otcoOH2f8yt9PvYq2IEznFMcxO42TAZMWOgZE8HJgDevIdkrbekqfagq">
+                    <button type="submit">Log out</button>
+                </form>
+                
+<button class="theme-toggle">
+  <span class="visually-hidden theme-label-when-auto">Toggle theme (current theme: auto)</span>
+  <span class="visually-hidden theme-label-when-light">Toggle theme (current theme: light)</span>
+  <span class="visually-hidden theme-label-when-dark">Toggle theme (current theme: dark)</span>
+  <svg aria-hidden="true" class="theme-icon-when-auto">
+    <use xlink:href="#icon-auto" />
+  </svg>
+  <svg aria-hidden="true" class="theme-icon-when-dark">
+    <use xlink:href="#icon-moon" />
+  </svg>
+  <svg aria-hidden="true" class="theme-icon-when-light">
+    <use xlink:href="#icon-sun" />
+  </svg>
+</button>
+
+            
+        </div>
+        
+        
+        
+      </header>
+    
+    <!-- END Header -->
+    
+      <nav aria-label="Breadcrumbs">
+        
+<div class="breadcrumbs">
+<a href="/admin/">Home</a>
+&rsaquo; <a href="/admin/restaurants/">Restaurants</a>
+&rsaquo; Restaurants
+</div>
+
+      </nav>
+    
+    
+
+    <div class="main" id="main">
+      
+        
+          
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="Toggle navigation"></button>
+<nav class="sticky" id="nav-sidebar" aria-label="Sidebar">
+  <input type="search" id="nav-filter"
+         placeholder="Start typing to filter…"
+         aria-label="Filter navigation items">
+  
+
+
+  
+    <div class="app-auth module">
+      <table>
+        <caption>
+          <a href="/admin/auth/" class="section" title="Models in the Authentication and Authorization application">Authentication and Authorization</a>
+        </caption>
+        <thead class="visually-hidden">
+          <tr>
+            <th scope="col">Model name</th>
+            <th scope="col">Add link</th>
+            <th scope="col">Change or view list link</th>
+          </tr>
+        </thead>
+        
+          
+            <tr class="model-group">
+              <th scope="row" id="auth-group">
+                
+                  <a href="/admin/auth/group/">Groups</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/auth/group/add/" class="addlink" aria-describedby="auth-group">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+          
+            <tr class="model-user">
+              <th scope="row" id="auth-user">
+                
+                  <a href="/admin/auth/user/">Users</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/auth/user/add/" class="addlink" aria-describedby="auth-user">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+      </table>
+    </div>
+  
+    <div class="app-orders module">
+      <table>
+        <caption>
+          <a href="/admin/orders/" class="section" title="Models in the Orders application">Orders</a>
+        </caption>
+        <thead class="visually-hidden">
+          <tr>
+            <th scope="col">Model name</th>
+            <th scope="col">Add link</th>
+            <th scope="col">Change or view list link</th>
+          </tr>
+        </thead>
+        
+          
+            <tr class="model-orderitem">
+              <th scope="row" id="orders-orderitem">
+                
+                  <a href="/admin/orders/orderitem/">Order items</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/orders/orderitem/add/" class="addlink" aria-describedby="orders-orderitem">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+          
+            <tr class="model-order">
+              <th scope="row" id="orders-order">
+                
+                  <a href="/admin/orders/order/">Orders</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/orders/order/add/" class="addlink" aria-describedby="orders-order">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+      </table>
+    </div>
+  
+    <div class="app-restaurants module current-app">
+      <table>
+        <caption>
+          <a href="/admin/restaurants/" class="section" title="Models in the Restaurants application">Restaurants</a>
+        </caption>
+        <thead class="visually-hidden">
+          <tr>
+            <th scope="col">Model name</th>
+            <th scope="col">Add link</th>
+            <th scope="col">Change or view list link</th>
+          </tr>
+        </thead>
+        
+          
+            <tr class="model-category">
+              <th scope="row" id="restaurants-category">
+                
+                  <a href="/admin/restaurants/category/">Categorys</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/restaurants/category/add/" class="addlink" aria-describedby="restaurants-category">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+          
+            <tr class="model-restaurant current-model">
+              <th scope="row" id="restaurants-restaurant">
+                
+                  <a href="/admin/restaurants/restaurant/" aria-current="page">Restaurants</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/restaurants/restaurant/add/" class="addlink" aria-describedby="restaurants-restaurant">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+      </table>
+    </div>
+  
+    <div class="app-users module">
+      <table>
+        <caption>
+          <a href="/admin/users/" class="section" title="Models in the Users application">Users</a>
+        </caption>
+        <thead class="visually-hidden">
+          <tr>
+            <th scope="col">Model name</th>
+            <th scope="col">Add link</th>
+            <th scope="col">Change or view list link</th>
+          </tr>
+        </thead>
+        
+          
+            <tr class="model-customer">
+              <th scope="row" id="users-customer">
+                
+                  <a href="/admin/users/customer/">Customers</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/users/customer/add/" class="addlink" aria-describedby="users-customer">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+          
+            <tr class="model-restaurantowner">
+              <th scope="row" id="users-restaurantowner">
+                
+                  <a href="/admin/users/restaurantowner/">Restaurant Owners</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/users/restaurantowner/add/" class="addlink" aria-describedby="users-restaurantowner">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+          
+            <tr class="model-userprofile">
+              <th scope="row" id="users-userprofile">
+                
+                  <a href="/admin/users/userprofile/">User profiles</a>
+                
+              </th>
+
+              
+                <td><a href="/admin/users/userprofile/add/" class="addlink" aria-describedby="users-userprofile">Add</a></td>
+              
+
+              
+            </tr>
+          
+        
+      </table>
+    </div>
+  
+
+
+</nav>
+
+        
+      
+      <main id="content-start" class="content" tabindex="-1">
+        
+          
+        
+        <!-- Content -->
+        <div id="content" class="">
+          
+          <h1>Select restaurant to change</h1>
+          
+          
+  <div id="content-main">
+    
+        <ul class="object-tools">
+          
+            
+
+
+  
+  <li>
+    
+    <a href="/admin/restaurants/restaurant/add/" class="addlink">
+      Add restaurant
+    </a>
+  </li>
+  
+
+
+          
+        </ul>
+    
+    
+    <div class="module" id="changelist">
+      <div class="changelist-form-container">
+        
+
+<div id="toolbar"><form id="changelist-search" method="get" role="search">
+<div><!-- DIV needed for valid HTML -->
+<label for="searchbar"><img src="/static/admin/img/search.svg" alt="Search"></label>
+<input type="text" size="40" name="q" value="" id="searchbar">
+<input type="submit" value="Search">
+
+
+</div>
+
+</form></div>
+
+
+        
+
+        <form id="changelist-form" method="post" novalidate><input type="hidden" name="csrfmiddlewaretoken" value="NICHDrV1otcoOH2f8yt9PvYq2IEznFMcxO42TAZMWOgZE8HJgDevIdkrbekqfagq">
+        
+
+        
+          
+<div class="actions">
+  
+    
+    <label>Action: <select name="action" required>
+  <option value="" selected>---------</option>
+
+  <option value="delete_selected">Delete selected restaurants</option>
+
+</select></label><input type="hidden" name="select_across" value="0" class="select-across">
+    
+    
+    <button type="submit" class="button" title="Run the selected action" name="index" value="0">Go</button>
+    
+    
+    
+        <span class="action-counter" data-actions-icnt="11">0 of 11 selected</span>
+        
+    
+    
+  
+</div>
+
+          
+
+
+<div class="results">
+<table id="result_list">
+<thead>
+<tr>
+
+<th scope="col" class="action-checkbox-column">
+   
+   <div class="text"><span><input type="checkbox" id="action-toggle" aria-label="Select all objects on this page for an action"></span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-image_preview">
+   
+   <div class="text"><span>Image</span></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-name">
+   
+   <div class="text"><a href="?o=2">Name</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-location">
+   
+   <div class="text"><a href="?o=3">Location</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-rating">
+   
+   <div class="text"><a href="?o=4">Rating</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-is_active">
+   
+   <div class="text"><a href="?o=5">Is active</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="sortable column-is_approved">
+   
+   <div class="text"><a href="?o=6">Is approved</a></div>
+   <div class="clear"></div>
+</th>
+<th scope="col" class="column-view_menu_link">
+   
+   <div class="text"><span>Menu</span></div>
+   <div class="clear"></div>
+</th>
+</tr>
+</thead>
+<tbody>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="15" class="action-select" aria-label="Select this object for an action - Star pluscity"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/15/change/">-</a></th><td class="field-name">Star pluscity</td><td class="field-location">Trichy</td><td class="field-rating">0.0</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=15">View Menu (0)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="14" class="action-select" aria-label="Select this object for an action - Vegan Delights"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/14/change/"><img src="/media/restaurants/vegan_delights.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Vegan Delights</td><td class="field-location">East Village</td><td class="field-rating">4.5</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=14">View Menu (11)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="13" class="action-select" aria-label="Select this object for an action - The Grill"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/13/change/"><img src="/media/restaurants/the_grill.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">The Grill</td><td class="field-location">Westside</td><td class="field-rating">4.1</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=13">View Menu (14)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="12" class="action-select" aria-label="Select this object for an action - Noodle Bar"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/12/change/"><img src="/media/restaurants/noodle_bar.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Noodle Bar</td><td class="field-location">Uptown</td><td class="field-rating">4.4</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=12">View Menu (16)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="11" class="action-select" aria-label="Select this object for an action - Pizza Planet"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/11/change/"><img src="/media/restaurants/pizza_planet.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Pizza Planet</td><td class="field-location">East Village</td><td class="field-rating">4.9</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=11">View Menu (14)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="10" class="action-select" aria-label="Select this object for an action - Curry House"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/10/change/"><img src="/media/restaurants/curry_house.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Curry House</td><td class="field-location">City Center</td><td class="field-rating">4.6</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=10">View Menu (16)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="9" class="action-select" aria-label="Select this object for an action - Taco Fiesta"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/9/change/"><img src="/media/restaurants/taco_fiesta.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Taco Fiesta</td><td class="field-location">Downtown</td><td class="field-rating">4.4</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=9">View Menu (15)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="8" class="action-select" aria-label="Select this object for an action - Sushi World"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/8/change/"><img src="/media/restaurants/sushi_world.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Sushi World</td><td class="field-location">Uptown</td><td class="field-rating">4.7</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=8">View Menu (15)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="7" class="action-select" aria-label="Select this object for an action - Pasta Palace"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/7/change/"><img src="/media/restaurants/pasta_palace.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Pasta Palace</td><td class="field-location">City Center</td><td class="field-rating">4.8</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=7">View Menu (14)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="6" class="action-select" aria-label="Select this object for an action - Burger Hub"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/6/change/"><img src="/media/restaurants/burger_hub.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Burger Hub</td><td class="field-location">City Center</td><td class="field-rating">3.9</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=6">View Menu (12)</a></td></tr>
+
+
+<tr><td class="action-checkbox"><input type="checkbox" name="_selected_action" value="5" class="action-select" aria-label="Select this object for an action - Spice Garden"></td><th class="field-image_preview"><a href="/admin/restaurants/restaurant/5/change/"><img src="/media/restaurants/spice_garden.png" width="50" height="50" style="object-fit:cover; border-radius: 4px;" /></a></th><td class="field-name">Spice Garden</td><td class="field-location">Westside</td><td class="field-rating">4.6</td><td class="field-is_active"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-is_approved"><img src="/static/admin/img/icon-yes.svg" alt="True"></td><td class="field-view_menu_link"><a class="button" href="/admin/menu/menuitem/?restaurant__id__exact=5">View Menu (12)</a></td></tr>
+
+</tbody>
+</table>
+</div>
+
+
+          
+        
+        
+
+<p class="paginator">
+
+11 restaurants
+
+
+</p>
+
+        </form>
+      </div>
+      
+        
+      
+    </div>
+  </div>
+
+          
+          <br class="clear">
+        </div>
+        <!-- END Content -->
+      </main>
+    </div>
+    <footer id="footer"></footer>
+</div>
+<!-- END Container -->
+
+<!-- SVGs -->
+<svg xmlns="http://www.w3.org/2000/svg" class="base-svgs">
+  <symbol viewBox="0 0 24 24" width="1.5rem" height="1.5rem" id="icon-auto"><path d="M0 0h24v24H0z" fill="currentColor"/><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2V4a8 8 0 1 0 0 16z"/></symbol>
+  <symbol viewBox="0 0 24 24" width="1.5rem" height="1.5rem" id="icon-moon"><path d="M0 0h24v24H0z" fill="currentColor"/><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></symbol>
+  <symbol viewBox="0 0 24 24" width="1.5rem" height="1.5rem" id="icon-sun"><path d="M0 0h24v24H0z" fill="currentColor"/><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+</svg>
+<!-- END SVGs -->
+
+</body>
+</html>
